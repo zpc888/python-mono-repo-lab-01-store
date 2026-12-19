@@ -1,0 +1,39 @@
+services:
+  payment-service:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        SERVICE_NAME: payment-service
+    container_name: payment-service
+    environment:
+      ENV: GKE
+      GOOGLE_CLOUD_PROJECT: local-gke-demo
+      LOG_LEVEL: INFO
+    ports:
+      - "8081:8080"
+    networks:
+      - microservices-net
+
+  billing-service:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        SERVICE_NAME: billing-service
+    container_name: billing-service
+    environment:
+      ENV: GKE
+      GOOGLE_CLOUD_PROJECT: local-gke-demo
+      LOG_LEVEL: INFO
+      PAYMENT_SERVICE_URL: http://payment-service:8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      - payment-service
+    networks:
+      - microservices-net
+
+networks:
+  microservices-net:
+    driver: bridge

@@ -1,0 +1,22 @@
+[tool.uv.workspace]
+members = ["shared/*", "services/*"]
+
+[tool.uv.sources]
+store-logging = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "anyio>=4.6.0",
+    "mypy>=1.14.0",
+    "pytest>=8.3.0",
+    "ruff>=0.8.4",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
